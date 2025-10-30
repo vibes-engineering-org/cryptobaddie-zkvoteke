@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import posthog from "posthog-js";
 import { PostHogProvider as PHProvider } from "posthog-js/react";
 import { useMiniAppSdk } from "~/hooks/use-miniapp-sdk";
+import { Toaster } from "~/components/ui/toaster";
 
 const WagmiProvider = dynamic(
   () => import("~/components/providers/WagmiProvider"),
@@ -62,7 +63,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <WagmiProvider>
-      <PostHogProvider>{children}</PostHogProvider>
+      <PostHogProvider>
+        {children}
+        <Toaster />
+      </PostHogProvider>
     </WagmiProvider>
   );
 }

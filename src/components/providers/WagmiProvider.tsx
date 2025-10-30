@@ -7,6 +7,7 @@ import {
   mainnet,
   optimism,
   monadTestnet,
+  scrollSepolia,
 } from "wagmi/chains";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { farcasterMiniApp } from "@farcaster/miniapp-wagmi-connector";
@@ -18,9 +19,10 @@ const alchemyApiKey = process.env.NEXT_PUBLIC_ALCHEMY_KEY;
 export const config = createConfig(
   getDefaultConfig({
     appName: PROJECT_TITLE,
-    chains: [base, arbitrum, optimism, celo, gnosis, mainnet, monadTestnet],
+    chains: [scrollSepolia, base, arbitrum, optimism, celo, gnosis, mainnet, monadTestnet],
     additionalConnectors: [farcasterMiniApp(), injected()],
     transports: {
+      [scrollSepolia.id]: http("https://sepolia-rpc.scroll.io/"),
       [arbitrum.id]: http(
         alchemyApiKey
           ? `https://arb-mainnet.g.alchemy.com/v2/${alchemyApiKey}`
